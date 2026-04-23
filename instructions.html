@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions - Cellular Automata Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .instructions-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 20px 40px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 10px 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #00ff88;
+        }
+
+        .instruction-section {
+            background: var(--panel-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 15px 20px;
+            margin-bottom: 12px;
+        }
+
+        .instruction-section h2 {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instruction-section p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .instruction-section ul,
+        .instruction-section ol {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .instruction-section li {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        .instruction-section li strong {
+            color: var(--text-main);
+        }
+
+        .instruction-section code {
+            background: #333;
+            color: #00ff88;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: #333;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .preset-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .preset-table th,
+        .preset-table td {
+            padding: 6px 10px;
+            text-align: left;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .preset-table th {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .preset-table td {
+            color: var(--text-dim);
+        }
+
+        .preset-table td code {
+            color: #00ff88;
+        }
+
+        .preset-table tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="header">Instructions</h1>
+
+    <a href="index.html" class="back-link">← Back to Simulation</a>
+
+    <div class="instructions-container">
+
+        <div class="instruction-section">
+            <h2>What Is This?</h2>
+            <p>
+                This is a 2D cellular automata simulator. The grid is made up of cells that
+                are either <strong>alive</strong> or <strong>dead</strong>. Each generation, every
+                cell checks its eight neighbors and follows a set of rules to determine whether
+                it lives, dies, or is born.
+            </p>
+            <p>
+                The most famous example is <strong>Conway's Game of Life</strong>, but this
+                simulator supports many different rule sets.
+            </p>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Quick Start</h2>
+            <ol>
+                <li>Select a preset from the <strong>Automaton Type</strong> dropdown, or keep it on <strong>Custom</strong>.</li>
+                <li>Adjust the <strong>Grid Size</strong>, <strong>FPS</strong>, and <strong>Boundary Behavior</strong> as desired.</li>
+                <li>Click cells on the canvas to toggle them, or press <strong>Random</strong> to generate a starting pattern.</li>
+                <li>Press <strong>Start</strong> to run the simulation.</li>
+                <li>Use <strong>Stop</strong> to pause, <strong>+1 Step</strong> to advance one generation, or <strong>Clear</strong> to reset.</li>
+            </ol>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Simulation Controls</h2>
+            <ul>
+                <li><strong>Start</strong> — Begins running the simulation continuously.</li>
+                <li><strong>Stop</strong> — Pauses the simulation without clearing the grid.</li>
+                <li><strong>Clear</strong> — Kills all cells and resets the generation counter.</li>
+                <li><strong>Random</strong> — Randomly populates the grid based on the randomization percentage.</li>
+                <li><strong>+1 Step</strong> — Advances the simulation by exactly one generation.</li>
+            </ul>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Rule Notation</h2>
+            <p>
+                Rules are displayed in <code>B/S</code> format.
+            </p>
+            <ul>
+                <li><strong>B</strong> (Birth) — A dead cell becomes alive if it has this many live neighbors.</li>
+                <li><strong>S</strong> (Survival) — A live cell stays alive if it has this many live neighbors.</li>
+            </ul>
+            <p>
+                Example: <code>B3/S23</code> means a dead cell is born with exactly 3 neighbors,
+                and a live cell survives with 2 or 3 neighbors. This is Conway's Game of Life.
+            </p>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Birth and Survival Buttons</h2>
+            <p>
+                Click the numbered buttons (0–8) under <strong>Birth Rules</strong> and
+                <strong>Survival Rules</strong> to toggle which neighbor counts trigger
+                birth or survival.
+            </p>
+            <p>
+                Active (highlighted) buttons are part of the current rule. Changing any
+                button automatically switches the automaton type to <strong>Custom</strong>.
+            </p>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Rule ID</h2>
+            <p>
+                Every possible combination of birth and survival rules can be encoded as a
+                single number between <code>0</code> and <code>262143</code>.
+            </p>
+            <ul>
+                <li>Type a Rule-ID into the input field to load that rule.</li>
+                <li>Press <strong>Random ID</strong> to generate a random valid rule.</li>
+            </ul>
+            <p>
+                The encoding uses an 18-bit number: bits 0–8 represent survival rules for
+                neighbor counts 0–8, and bits 9–17 represent birth rules for neighbor counts 0–8.
+            </p>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Grid Settings</h2>
+            <ul>
+                <li><strong>Grid Size</strong> — Controls how many cells fit across the canvas. Larger values mean smaller cells.</li>
+                <li><strong>FPS</strong> — Frames per second. Controls how fast the simulation updates (1–30).</li>
+                <li><strong>Percent Cells Randomized</strong> — Sets the density when using the Random button (0–100%).</li>
+            </ul>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Boundary Behavior</h2>
+            <ul>
+                <li><strong>Dead Edges</strong> — Cells outside the grid are treated as dead.</li>
+                <li><strong>Wrap Horizontal</strong> — The left and right edges connect to each other.</li>
+                <li><strong>Wrap Vertical</strong> — The top and bottom edges connect to each other.</li>
+                <li><strong>Torus (Wrap Both)</strong> — All edges wrap around, forming a torus shape. This is the default.</li>
+            </ul>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Keyboard Shortcuts</h2>
+            <ul>
+                <li><span class="key-badge">Space</span> — Start / Stop simulation</li>
+                <li><span class="key-badge">C</span> — Clear the grid</li>
+                <li><span class="key-badge">R</span> — Randomize the grid</li>
+                <li><span class="key-badge">S</span> — Advance one step</li>
+            </ul>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Canvas Information</h2>
+            <ul>
+                <li><strong>Generation</strong> — The current step count since the last clear or reset.</li>
+                <li><strong>Population</strong> — The number of currently alive cells on the grid.</li>
+            </ul>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Preset Automata</h2>
+            <table class="preset-table">
+                <tr>
+                    <th>Name</th>
+                    <th>Rule</th>
+                </tr>
+                <tr>
+                    <td>Conway's Game of Life</td>
+                    <td><code>B3/S23</code></td>
+                </tr>
+                <tr>
+                    <td>HighLife</td>
+                    <td><code>B36/S23</code></td>
+                </tr>
+                <tr>
+                    <td>Seeds</td>
+                    <td><code>B2/S</code></td>
+                </tr>
+                <tr>
+                    <td>Day and Night</td>
+                    <td><code>B3678/S3468</code></td>
+                </tr>
+                <tr>
+                    <td>Replicator</td>
+                    <td><code>B1357/S1357</code></td>
+                </tr>
+                <tr>
+                    <td>Life Without Death</td>
+                    <td><code>B3/S012345678</code></td>
+                </tr>
+                <tr>
+                    <td>Maze</td>
+                    <td><code>B3/S12345</code></td>
+                </tr>
+                <tr>
+                    <td>Mazectric</td>
+                    <td><code>B3/S1234</code></td>
+                </tr>
+                <tr>
+                    <td>Majority</td>
+                    <td><code>B5678/S45678</code></td>
+                </tr>
+                <tr>
+                    <td>Walled Cities</td>
+                    <td><code>B45678/S2345</code></td>
+                </tr>
+                <tr>
+                    <td>Morley</td>
+                    <td><code>B368/S245</code></td>
+                </tr>
+                <tr>
+                    <td>2x2</td>
+                    <td><code>B36/S125</code></td>
+                </tr>
+                <tr>
+                    <td>Amoeba</td>
+                    <td><code>B357/S1358</code></td>
+                </tr>
+                <tr>
+                    <td>Diamoeba</td>
+                    <td><code>B35678/S5678</code></td>
+                </tr>
+                <tr>
+                    <td>34 Life</td>
+                    <td><code>B34/S34</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="instruction-section">
+            <h2>Tips</h2>
+            <ul>
+                <li>Try drawing a small pattern by hand before pressing Start to observe its evolution.</li>
+                <li>Use <strong>+1 Step</strong> to study exactly how patterns change generation by generation.</li>
+                <li>Experiment with different boundary modes — the same pattern can behave very differently.</li>
+                <li>Try the <strong>Random ID</strong> button to discover unusual and unexpected automata.</li>
+                <li>Lower the FPS to watch complex patterns unfold slowly.</li>
+                <li>Some rules like <strong>Seeds</strong> are chaotic and explosive — use a small randomization percentage.</li>
+                <li>Some rules like <strong>Life Without Death</strong> only grow — cells never die.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <p id="footer">Cellular Automata Simulation</p>
+
+</body>
+</html>

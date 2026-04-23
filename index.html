@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cellular Automata Simulation</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1 id="header">Cellular Automata Simulation</h1>
+	<a href="instructions.html" style="display:block; text-align:center; color:#00bcd4; margin-bottom:5px; font-size:0.9rem; text-decoration:none;">How to Use / Instructions</a>
+
+    <div class="main-container">
+        
+        <div class="simulation-area">
+            <canvas id="simulationCanvas"></canvas>
+            <div class="canvas-info">
+			<!-- Span from W3schools -->
+                <span id="generation">Generation: 0</span>
+                <span id="population">Population: 0</span>
+				<span id="debug" style="color: yellow;">Debug: </span>
+
+            </div>
+        </div>
+
+        <div class="controls-area">
+            <div class="controls-grid">
+
+                <div class="control-group">
+                    <span class="group-title">Simulation Controls</span>
+                    <div class="button-row">
+                        <input type="button" id="start" value="Start">
+                        <input type="button" id="stop" value="Stop">
+                    </div>
+                    <div class="button-row">
+                        <input type="button" id="clear" value="Clear">
+                        <input type="button" id="random" value="Random">
+                    </div>
+                </div>
+				<div class="control-group">
+					<span class="group-title"> Step Control</span>
+					<div class="button-row">
+						<input type="button" id="Step" value="+1 Step">
+					</div>
+				</div>
+                <div class="control-group">
+                    <span class="group-title">Automaton Type</span>
+                    <div class="input-row">
+					<!-- select from W3schools -->
+                        <select id="automaton">
+                            <option value="custom" selected>Custom</option>
+                            <option value="GoL">Conway's Game of Life</option>
+                            <option value="HighLife">High Life</option>
+                            <option value="Seeds">Seeds</option>
+                            <option value="DayNight">Day and Night</option>
+							<option value="Replicator">Replicator</option>
+							<option value="Life Without Death">Life Without Death</option>
+							<option value="Maze">Maze</option>
+							<option value="Mazectric">Mazectric</option>
+							<option value="Majority">Majority</option>
+							<option value="Walled Cities">Walled Cities</option>
+							<option value="Morley">Morley</option>
+							<option value="2x2">2x2</option>
+							<option value="Amoeba">Amoeba</option>
+							<option value="Diamoeba">Diamoeba</option>
+							<option value="34 Life">34 Life</option>
+                        </select>
+                    </div>
+					<span class="group-title">Rule Number</span>
+					<div class="input-row">
+						<label for="ruleId">Rule-ID (0-262,143)</label>
+						<input type="number" id="ruleId" min="0" max="262143" placeholder="e.g. 4108" autocomplete="off">
+					</div>
+					<div class="button-row">
+						<input type="button" id="IdButton" value="Random ID">
+					</div>
+                </div>
+
+                <div class="control-group">
+                    <span class="group-title">Grid Settings</span>
+                    <div class="input-row">
+                        <label for="gridSize">Grid Size</label>
+                        <input type="range" id="gridSize" value="50" min="10" max="200">
+                        <span id = "gridSizeVal"> 50 </span>
+                    </div>
+                </div>
+				<div class="control-group">
+					<span class="group-title">Frames Per Second (FPS) </span>
+					<div class="input-row">
+						<label for="framePerSecond">FPS </label>
+						<input type="range" id="framePerSecond" value="10" min="1" max="30">
+						<span id="fpsVal">10</span>
+					</div>
+				</div>
+                <div class="control-group">
+                    <span class="group-title">Boundary Behavior</span>
+                    <div class="input-row">
+                        <select id="boundary">
+                            <option value="dead">Dead Edges</option>
+                            <option value="wrap-horizontal">Wrap Horizontal</option>
+                            <option value="wrap-vertical">Wrap Vertical</option>
+                            <option value="torus" selected>Torus (Wrap Both)</option>
+                        </select>
+                    </div>
+                </div>
+				<div class="control-group">
+					<span class="group-title">Percent Cells Randomized</span>
+					<div class="input-row">
+						<label for="cellRandom">Percent Cells Randomized </label>
+						<input type="range" id="cellRandom" value="25" min="0" max = "100">
+						<span id = "cellRandomVal"> 25% </span>
+					</div>
+				</div>
+                <div class="control-group">
+                    <span class="group-title">Birth Rules</span>
+                    <span class="hint">Cell is born with this many neighbors</span>
+                    <div class="rule-buttons" id="birthRules">
+                        <input type="button" class="rule-btn" value="0">
+                        <input type="button" class="rule-btn" value="1">
+                        <input type="button" class="rule-btn" value="2">
+                        <input type="button" class="rule-btn" value="3">
+                        <input type="button" class="rule-btn" value="4">
+                        <input type="button" class="rule-btn active" value="5">
+                        <input type="button" class="rule-btn" value="6">
+                        <input type="button" class="rule-btn" value="7">
+                        <input type="button" class="rule-btn" value="8">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <span class="group-title">Survival Rules</span>
+                    <span class="hint">Cell survives with this many neighbors</span>
+                    <div class="rule-buttons" id="survivalRules">
+                        <input type="button" class="rule-btn" value="0">
+                        <input type="button" class="rule-btn" value="1">
+                        <input type="button" class="rule-btn active" value="2">
+                        <input type="button" class="rule-btn active" value="3">
+                        <input type="button" class="rule-btn" value="4">
+                        <input type="button" class="rule-btn" value="5">
+                        <input type="button" class="rule-btn" value="6">
+                        <input type="button" class="rule-btn" value="7">
+                        <input type="button" class="rule-btn" value="8">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <span class="group-title">Current Rule</span>
+                    <div class="rule-display">
+                        <span id="ruleNotation">B3/S23</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+    <p id="footer">Click cells to toggle</p>
+	<script src="script.js"></script>
+</body>
+</html>
